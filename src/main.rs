@@ -1,5 +1,6 @@
 use std::io;
 
+#[derive(PartialEq , Clone)]
 struct Ticket {
     fname: String,
     lname: String,
@@ -11,7 +12,7 @@ struct Ticket {
 }
 
 impl Ticket {
-    fn show(mut self)
+    fn show(&mut self)
     {
         println!("\nTrain ticket for you costs {}$ would you buy it ? (y or n )" , self.price);
         let mut c: String = String::new();
@@ -42,7 +43,7 @@ impl Ticket {
     }
 }
 
-#[derive(PartialEq)]
+#[derive(PartialEq , Clone)]
 enum TicketStatus {
     NotConfirmed,
     Confirmed
@@ -99,12 +100,6 @@ fn data() -> Ticket
         price:price(w, p),
         status: TicketStatus::NotConfirmed
     }
-
-    // TicketStatus::Confirmed;
-
-    // return Ticket;
-
-    // (fname.to_string() , lname.to_string() , age , weight , pack , price(weight, pack))
 }
 
 fn main()
