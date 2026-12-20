@@ -6,11 +6,12 @@ struct Ticket {
     age: u8,
     weight: u8,
     packages: u8,
-    price: u8
+    price: u8,
+    status: TicketStatus
 }
 
 impl Ticket {
-    fn show(&self)
+    fn show(mut self)
     {
         println!("\nTrain ticket for you costs {}$ would you buy it ? (y or n )" , self.price);
         let mut c: String = String::new();
@@ -19,21 +20,33 @@ impl Ticket {
 
         if c == "y" || c == "Y"
         {
-            println!("\nhave a good trip.");
-            println!("\nTrain ticket\n");
-            println!("Full name : {} {}" , self.fname , self.lname);
-            println!("Age : {}" , self.age);
-            println!("Weight : {}" , self.weight);
-            println!("Package count : {}", self.packages);
-            println!("Price : {}$" , self.price);
-            println!("Confirmed .");
+            self.status = TicketStatus::Confirmed;
+        }
+
+        println!("\nhave a good trip.");
+        println!("\nTrain ticket\n");
+        println!("Full name : {} {}" , self.fname , self.lname);
+        println!("Age : {}" , self.age);
+        println!("Weight : {}" , self.weight);
+        println!("Package count : {}", self.packages);
+        println!("Price : {}$" , self.price);
+        
+        if self.status == TicketStatus::Confirmed
+        {
+            println!("confirmed.");
+        }
+        else
+        {
+            println!("not confirmed.");
         }
     }
 }
 
-// enum TicketStatus {
-//     Confirmed
-// }
+#[derive(PartialEq)]
+enum TicketStatus {
+    NotConfirmed,
+    Confirmed
+}
 
 fn price(w: u8, p: u8) -> u8
 {
@@ -83,7 +96,8 @@ fn data() -> Ticket
         age:a,
         weight:w,
         packages:p,
-        price:price(w, p)
+        price:price(w, p),
+        status: TicketStatus::NotConfirmed
     }
 
     // TicketStatus::Confirmed;
